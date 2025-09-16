@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Jadwal & Tugas</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>📚 Jadwal Kuliah & Pengingat Tugas</h1>
+
+  <section>
+    <h2>Tambah Jadwal Kuliah</h2>
+    <input type="text" id="matkul" placeholder="Mata Kuliah">
+    <input type="time" id="jam">
+    <button onclick="tambahJadwal()">Tambah</button>
+    <ul id="jadwalList"></ul>
+  </section>
+
+  <section>
+    <h2>Tambah Tugas</h2>
+    <input type="text" id="tugas" placeholder="Nama Tugas">
+    <input type="date" id="deadline">
+    <button onclick="tambahTugas()">Tambah</button>
+    <ul id="tugasList"></ul>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").then(() => {
+        console.log("Service Worker terdaftar");
+      });
+    }
+  </script>
+</body>
+</html>
